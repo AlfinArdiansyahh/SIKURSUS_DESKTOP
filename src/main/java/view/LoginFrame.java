@@ -1,4 +1,3 @@
-
 package view;
 
 import dao.UserDAO;
@@ -20,6 +19,7 @@ public class LoginFrame extends JFrame {
     private JTextField txtUsername;
     private JPasswordField txtPassword;
     private JButton btnLogin;
+    private JCheckBox chkTampilPassword;
 
     private final UserDAO userDAO = new UserDAO();
 
@@ -197,7 +197,7 @@ public class LoginFrame extends JFrame {
                 new EmptyBorder(35, 35, 35, 35)
         );
         formPanel.setPreferredSize(
-                new Dimension(330, 370)
+                new Dimension(330, 400)
         );
 
         // JUDUL LOGIN
@@ -266,6 +266,23 @@ public class LoginFrame extends JFrame {
         );
         txtPassword.setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        // CENTANG TAMPILKAN PASSWORD
+        chkTampilPassword = new JCheckBox("Tampilkan password");
+
+        chkTampilPassword.setFont(
+                new Font("Arial", Font.PLAIN, 12)
+        );
+        chkTampilPassword.setForeground(Color.GRAY);
+        chkTampilPassword.setBackground(Color.WHITE);
+        chkTampilPassword.setFocusPainted(false);
+        chkTampilPassword.setCursor(
+                new Cursor(Cursor.HAND_CURSOR)
+        );
+        chkTampilPassword.setMaximumSize(
+                new Dimension(260, 24)
+        );
+        chkTampilPassword.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         // TOMBOL LOGIN
         btnLogin = new JButton("MASUK");
 
@@ -319,7 +336,10 @@ public class LoginFrame extends JFrame {
         formPanel.add(Box.createVerticalStrut(8));
 
         formPanel.add(txtPassword);
-        formPanel.add(Box.createVerticalStrut(25));
+        formPanel.add(Box.createVerticalStrut(8));
+
+        formPanel.add(chkTampilPassword);
+        formPanel.add(Box.createVerticalStrut(17));
 
         formPanel.add(btnLogin);
         formPanel.add(Box.createVerticalStrut(25));
@@ -347,6 +367,17 @@ public class LoginFrame extends JFrame {
 
         txtPassword.addActionListener(
                 e -> prosesLogin()
+        );
+
+        // Tampilkan / sembunyikan karakter password
+        final char karakterAsli = txtPassword.getEchoChar();
+
+        chkTampilPassword.addActionListener(
+                e -> txtPassword.setEchoChar(
+                        chkTampilPassword.isSelected()
+                                ? (char) 0
+                                : karakterAsli
+                )
         );
     }
 

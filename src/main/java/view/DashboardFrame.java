@@ -24,6 +24,7 @@ public class DashboardFrame extends JFrame {
     private JButton btnPendaftaran;
     private JButton btnPembayaran;
     private JButton btnLaporan;
+    private JButton btnProfil;
     private JButton btnLogout;
     private JButton btnTutup;
 
@@ -287,6 +288,18 @@ public class DashboardFrame extends JFrame {
 
         navPanel.add(btnLaporan);
 
+        // MENU AKUN
+
+        JLabel lblAkun = new JLabel("AKUN");
+        lblAkun.setForeground(new Color(160, 180, 210));
+        lblAkun.setFont(new Font("Arial", Font.BOLD, 11));
+        lblAkun.setBorder(new EmptyBorder(25, 10, 12, 10));
+        lblAkun.setAlignmentX(Component.LEFT_ALIGNMENT);
+        navPanel.add(lblAkun);
+
+        btnProfil = buatTombolSidebar("Profil Saya");
+        navPanel.add(btnProfil);
+
         // =========================
         // PANEL BAWAH SIDEBAR
         // =========================
@@ -330,6 +343,8 @@ public class DashboardFrame extends JFrame {
         btnPembayaran.addActionListener(e -> bukaPembayaran());
 
         btnLaporan.addActionListener(e -> bukaMenuLaporan());
+
+        btnProfil.addActionListener(e -> bukaProfil());
 
         btnLogout.addActionListener(e -> logout());
 
@@ -631,6 +646,12 @@ public class DashboardFrame extends JFrame {
                 this::bukaPembayaran
         ));
 
+        cardPanel.add(buatMenuCard(
+                "Profil Saya",
+                "Ubah data profil dan ganti password akun.",
+                this::bukaProfil
+        ));
+
         isi.add(cardPanel);
 
         content.add(isi, BorderLayout.NORTH);
@@ -761,6 +782,14 @@ public class DashboardFrame extends JFrame {
         );
     }
 
+    private void bukaProfil() {
+
+        WindowManager.open(
+                ProfilSayaFrame.class,
+                ProfilSayaFrame::new
+        );
+    }
+
     private void bukaPembayaran() {
 
         WindowManager.open(
@@ -814,6 +843,7 @@ public class DashboardFrame extends JFrame {
         btnPendaftaran.setEnabled(true);
         btnPembayaran.setEnabled(true);
         btnLaporan.setEnabled(true);
+        btnProfil.setEnabled(true);
 
         btnLogout.setEnabled(true);
         btnTutup.setEnabled(true);

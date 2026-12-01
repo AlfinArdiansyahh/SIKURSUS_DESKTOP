@@ -1,4 +1,3 @@
-
 package model;
 
 public class User {
@@ -7,6 +6,12 @@ public class User {
     private final String role;
     private final boolean aktif;
 
+    // Data profil (boleh kosong)
+    private String namaLengkap;
+    private String email;
+    private String noHp;
+    private String fotoProfil;
+
     public User(int idUser, String username, String role, boolean aktif) {
         this.idUser = idUser;
         this.username = username;
@@ -14,23 +19,21 @@ public class User {
         this.aktif = aktif;
     }
 
-    public int getIdUser() {
-        return idUser;
-    }
+    public int getIdUser() { return idUser; }
+    public String getUsername() { return username; }
+    public String getRole() { return role; }
+    public boolean isAktif() { return aktif; }
+    public boolean isAdmin() { return "ADMIN".equalsIgnoreCase(role); }
 
-    public String getUsername() {
-        return username;
-    }
+    public String getNamaLengkap() { return namaLengkap; }
+    public void setNamaLengkap(String namaLengkap) { this.namaLengkap = namaLengkap; }
 
-    public String getRole() {
-        return role;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public boolean isAktif() {
-        return aktif;
-    }
+    public String getNoHp() { return noHp; }
+    public void setNoHp(String noHp) { this.noHp = noHp; }
 
-    public boolean isAdmin() {
-        return "ADMIN".equalsIgnoreCase(role);
-    }
+    public String getFotoProfil() { return fotoProfil; }
+    public void setFotoProfil(String fotoProfil) { this.fotoProfil = fotoProfil; }
 }
