@@ -23,7 +23,10 @@ public class DashboardFrame extends JFrame {
     private JButton btnKelas;
     private JButton btnPendaftaran;
     private JButton btnPembayaran;
+<<<<<<< HEAD
     private JButton btnKehadiran;
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
     private JButton btnLaporan;
     private JButton btnProfil;
     private JButton btnLogout;
@@ -260,13 +263,19 @@ public class DashboardFrame extends JFrame {
 
         btnPendaftaran = buatTombolSidebar("Pendaftaran");
         btnPembayaran = buatTombolSidebar("Pembayaran");
+<<<<<<< HEAD
         btnKehadiran = buatTombolSidebar("Kehadiran");
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 
         navPanel.add(btnPendaftaran);
         navPanel.add(Box.createVerticalStrut(5));
         navPanel.add(btnPembayaran);
+<<<<<<< HEAD
         navPanel.add(Box.createVerticalStrut(5));
         navPanel.add(btnKehadiran);
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 
         // MENU LAPORAN
 
@@ -346,8 +355,11 @@ public class DashboardFrame extends JFrame {
 
         btnPembayaran.addActionListener(e -> bukaPembayaran());
 
+<<<<<<< HEAD
         btnKehadiran.addActionListener(e -> bukaKehadiran());
 
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
         btnLaporan.addActionListener(e -> bukaMenuLaporan());
 
         btnProfil.addActionListener(e -> bukaProfil());
@@ -653,12 +665,15 @@ public class DashboardFrame extends JFrame {
         ));
 
         cardPanel.add(buatMenuCard(
+<<<<<<< HEAD
                 "Kehadiran",
                 "Catat kehadiran peserta pada setiap pertemuan kelas.",
                 this::bukaKehadiran
         ));
 
         cardPanel.add(buatMenuCard(
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
                 "Profil Saya",
                 "Ubah data profil dan ganti password akun.",
                 this::bukaProfil
@@ -810,6 +825,7 @@ public class DashboardFrame extends JFrame {
         );
     }
 
+<<<<<<< HEAD
     private void bukaKehadiran() {
 
         WindowManager.open(
@@ -818,6 +834,8 @@ public class DashboardFrame extends JFrame {
         );
     }
 
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
     // =========================
     // SESSION DAN HAK AKSES
     // =========================
@@ -862,7 +880,10 @@ public class DashboardFrame extends JFrame {
 
         btnPendaftaran.setEnabled(true);
         btnPembayaran.setEnabled(true);
+<<<<<<< HEAD
         btnKehadiran.setEnabled(true);
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
         btnLaporan.setEnabled(true);
         btnProfil.setEnabled(true);
 
@@ -881,7 +902,10 @@ public class DashboardFrame extends JFrame {
         JMenuItem miPeserta = new JMenuItem("Laporan Peserta");
         JMenuItem miPendaftaran = new JMenuItem("Laporan Pendaftaran");
         JMenuItem miPembayaran = new JMenuItem("Laporan Pembayaran");
+<<<<<<< HEAD
         JMenuItem miKehadiran = new JMenuItem("Laporan Kehadiran");
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 
         miPeserta.addActionListener(
                 e -> report.ReportService.tampilkanLaporanPeserta()
@@ -892,14 +916,20 @@ public class DashboardFrame extends JFrame {
         miPembayaran.addActionListener(
                 e -> report.ReportService.tampilkanLaporanPembayaran()
         );
+<<<<<<< HEAD
         miKehadiran.addActionListener(
                 e -> report.ReportService.tampilkanLaporanKehadiran()
         );
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 
         menu.add(miPeserta);
         menu.add(miPendaftaran);
         menu.add(miPembayaran);
+<<<<<<< HEAD
         menu.add(miKehadiran);
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 
         menu.show(btnLaporan, btnLaporan.getWidth(), 0);
     }

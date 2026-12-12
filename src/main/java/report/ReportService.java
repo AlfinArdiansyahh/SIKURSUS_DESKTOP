@@ -117,6 +117,7 @@ public final class ReportService {
         }
     }
 
+<<<<<<< HEAD
     /** Laporan pembayaran untuk rentang tanggal yang sudah ditentukan. */
     public static void tampilkanLaporanPembayaran(LocalDate awal,
                                                   LocalDate akhir) {
@@ -159,6 +160,8 @@ public final class ReportService {
         tampilkan("laporan_kehadiran", new HashMap<>(), "Laporan Kehadiran");
     }
 
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
     // =========================
     // PROSES UMUM
     // =========================
@@ -198,6 +201,7 @@ public final class ReportService {
                 }
             }
 
+<<<<<<< HEAD
             if (print.getPages().isEmpty()) {
                 JOptionPane.showMessageDialog(
                         null,
@@ -207,6 +211,8 @@ public final class ReportService {
                 return;
             }
 
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
             JasperViewer.viewReport(print, false);
 
         } catch (Exception e) {
@@ -218,4 +224,8 @@ public final class ReportService {
                     JOptionPane.ERROR_MESSAGE);
         }
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d

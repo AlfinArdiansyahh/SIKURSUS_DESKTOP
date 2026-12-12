@@ -3,7 +3,11 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
+<<<<<<< HEAD
 -- Waktu pembuatan: 08 Des 2026 pada 03.12
+=======
+-- Waktu pembuatan: 22 Nov 2026 pada 16.15
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 -- Versi server: 10.11.16-MariaDB
 -- Versi PHP: 8.5.12
 
@@ -24,6 +28,7 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+<<<<<<< HEAD
 -- Struktur dari tabel `instruktur`
 --
 
@@ -156,6 +161,8 @@ INSERT INTO `pendaftaran` (`id_pendaftaran`, `id_peserta`, `id_kelas`, `tanggal_
 -- --------------------------------------------------------
 
 --
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 -- Struktur dari tabel `peserta`
 --
 
@@ -191,27 +198,38 @@ CREATE TABLE `users` (
   `username` varchar(50) NOT NULL,
   `password_hash` varchar(255) NOT NULL,
   `role` enum('ADMIN','OPERATOR') NOT NULL DEFAULT 'OPERATOR',
+<<<<<<< HEAD
   `aktif` tinyint(1) NOT NULL DEFAULT 1,
   `nama_lengkap` varchar(100) DEFAULT NULL,
   `email` varchar(100) DEFAULT NULL,
   `no_hp` varchar(20) DEFAULT NULL,
   `foto_profil` varchar(255) DEFAULT NULL
+=======
+  `aktif` tinyint(1) NOT NULL DEFAULT 1
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data untuk tabel `users`
 --
 
+<<<<<<< HEAD
 INSERT INTO `users` (`id_user`, `username`, `password_hash`, `role`, `aktif`, `nama_lengkap`, `email`, `no_hp`, `foto_profil`) VALUES
 (1, 'admin', '120000:G1ijNDp/Y7VUVarHLKxEBg==:MqrT0qTj44Zj6WSGnxf6Kvadsoox1jmekN2zhFR5oSk=', 'ADMIN', 1, 'Administrator', 'admin@gmail.com', '081200000001', 'uploads\\profile\\user_1.png'),
 (2, 'operator', '120000:CMwe/JixVzHbX829yzXrbQ==:JYZCesFJ6yeCs9s+z/j9iVYaNGNT76S2s5iApMl+D5E=', 'OPERATOR', 1, 'Operator SIKURSUS', 'operator@gmail.com', '08123456789', NULL),
 (3, 'al', '120000:7es6GukT05vfyoLSpF2VTQ==:2NFkLh9KHC+scFs+L6lka+78GoXqZfpWuUXjL2Vo754=', 'ADMIN', 1, NULL, NULL, NULL, NULL);
+=======
+INSERT INTO `users` (`id_user`, `username`, `password_hash`, `role`, `aktif`) VALUES
+(1, 'admin', '120000:drm/CJnHtPr5heDyXdY0VQ==:ctwUhkUIbEXNpuh3nziAVIOgeVkAdQrn3r2Pb/qHQsg=', 'ADMIN', 1),
+(2, 'operator', '120000:CMwe/JixVzHbX829yzXrbQ==:JYZCesFJ6yeCs9s+z/j9iVYaNGNT76S2s5iApMl+D5E=', 'OPERATOR', 1);
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 
 --
 -- Indeks untuk tabel yang dibuang
 --
 
 --
+<<<<<<< HEAD
 -- Indeks untuk tabel `instruktur`
 --
 ALTER TABLE `instruktur`
@@ -254,6 +272,8 @@ ALTER TABLE `pendaftaran`
   ADD KEY `fk_pendaftaran_kelas` (`id_kelas`);
 
 --
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 -- Indeks untuk tabel `peserta`
 --
 ALTER TABLE `peserta`
@@ -273,6 +293,7 @@ ALTER TABLE `users`
 --
 
 --
+<<<<<<< HEAD
 -- AUTO_INCREMENT untuk tabel `instruktur`
 --
 ALTER TABLE `instruktur`
@@ -309,6 +330,8 @@ ALTER TABLE `pendaftaran`
   MODIFY `id_pendaftaran` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 -- AUTO_INCREMENT untuk tabel `peserta`
 --
 ALTER TABLE `peserta`
@@ -318,6 +341,7 @@ ALTER TABLE `peserta`
 -- AUTO_INCREMENT untuk tabel `users`
 --
 ALTER TABLE `users`
+<<<<<<< HEAD
   MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
@@ -349,6 +373,9 @@ ALTER TABLE `pembayaran`
 ALTER TABLE `pendaftaran`
   ADD CONSTRAINT `fk_pendaftaran_kelas` FOREIGN KEY (`id_kelas`) REFERENCES `kelas` (`id_kelas`),
   ADD CONSTRAINT `fk_pendaftaran_peserta` FOREIGN KEY (`id_peserta`) REFERENCES `peserta` (`id_peserta`);
+=======
+  MODIFY `id_user` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

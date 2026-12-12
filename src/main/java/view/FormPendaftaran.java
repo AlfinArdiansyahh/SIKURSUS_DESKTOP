@@ -3,8 +3,12 @@ package view;
 import config.Database;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+<<<<<<< HEAD
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+=======
+import java.awt.Font;
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -14,7 +18,10 @@ import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Statement;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+<<<<<<< HEAD
 import java.util.regex.Pattern;
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -25,6 +32,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+<<<<<<< HEAD
 import javax.swing.RowFilter;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
@@ -35,6 +43,17 @@ import util.FormStyle;
  * Transaksi Pendaftaran: tampil, cari, tambah, ubah, hapus, cetak laporan.
  * Tabel: pendaftaran(id_pendaftaran, id_peserta, id_kelas,
  *                    tanggal_daftar, status).
+=======
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableModel;
+
+/**
+ * Transaksi Pendaftaran: tampil, tambah, ubah, hapus.
+ * Tabel: pendaftaran(id_pendaftaran, id_peserta, id_kelas,
+ *                    tanggal_daftar, status).
+ * Peserta dan kelas dipilih lewat combo box.
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
  */
 public class FormPendaftaran extends JFrame {
 
@@ -66,6 +85,7 @@ public class FormPendaftaran extends JFrame {
     };
 
     private final JTable tabel = new JTable(model);
+<<<<<<< HEAD
     private final TableRowSorter<DefaultTableModel> sorter =
             new TableRowSorter<>(model);
 
@@ -85,10 +105,32 @@ public class FormPendaftaran extends JFrame {
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         FormStyle.pasangIkon(this);
+=======
+
+    private final JComboBox<Item> cmbPeserta = new JComboBox<>();
+    private final JComboBox<Item> cmbKelas = new JComboBox<>();
+    private final JTextField txtTanggal = new JTextField(9);
+    private final JComboBox<String> cmbStatus = new JComboBox<>(
+            new String[]{"Aktif", "Selesai", "Batal"});
+
+    // null = mode tambah, selain itu = mode ubah data yang dipilih
+    private Integer idTerpilih = null;
+
+    public FormPendaftaran() {
+        setTitle("Pendaftaran");
+        setSize(1000, 540);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+        JLabel judul = new JLabel("PENDAFTARAN PESERTA");
+        judul.setFont(new Font("Arial", Font.BOLD, 22));
+        judul.setHorizontalAlignment(SwingConstants.CENTER);
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 
         cmbStatus.setEditable(true);
         txtTanggal.setText(LocalDate.now().toString());
 
+<<<<<<< HEAD
         JPanel root = new JPanel(new BorderLayout(0, 12));
         root.add(FormStyle.buatHeader("Transaksi Pendaftaran Peserta"), BorderLayout.NORTH);
 
@@ -99,16 +141,64 @@ public class FormPendaftaran extends JFrame {
         root.add(isi, BorderLayout.CENTER);
         add(root);
 
+=======
+        // ----- form input -----
+        JPanel panelInput = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 8));
+        panelInput.add(new JLabel("Peserta:"));
+        panelInput.add(cmbPeserta);
+        panelInput.add(new JLabel("Kelas:"));
+        panelInput.add(cmbKelas);
+        panelInput.add(new JLabel("Tanggal (yyyy-MM-dd):"));
+        panelInput.add(txtTanggal);
+        panelInput.add(new JLabel("Status:"));
+        panelInput.add(cmbStatus);
+
+        JButton btnSimpan = new JButton("Simpan");
+        JButton btnBaru = new JButton("Baru");
+        JButton btnHapus = new JButton("Hapus");
+        JButton btnTutup = new JButton("Tutup");
+
+        panelInput.add(btnSimpan);
+        panelInput.add(btnBaru);
+        panelInput.add(btnHapus);
+        panelInput.add(btnTutup);
+
+        // ----- tabel -----
+        tabel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tabel.setRowHeight(24);
+        tabel.getColumnModel().getColumn(0).setMaxWidth(60);
+
+        // Sembunyikan kolom dengan indeks lebih besar dulu.
+        tabel.removeColumn(tabel.getColumnModel().getColumn(8));
+        tabel.removeColumn(tabel.getColumnModel().getColumn(7));
+
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        panel.add(judul, BorderLayout.NORTH);
+        panel.add(new JScrollPane(tabel), BorderLayout.CENTER);
+        panel.add(panelInput, BorderLayout.SOUTH);
+        add(panel);
+
+        // ----- event -----
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
         tabel.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 isiFormDariTabel();
             }
         });
+<<<<<<< HEAD
+=======
+        btnSimpan.addActionListener(e -> simpan());
+        btnBaru.addActionListener(e -> bersihkan());
+        btnHapus.addActionListener(e -> hapus());
+        btnTutup.addActionListener(e -> dispose());
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 
         muatCombo();
         muatData();
     }
 
+<<<<<<< HEAD
     private JPanel buatPanelForm() {
         JPanel form = new JPanel(new GridBagLayout());
         form.setBorder(BorderFactory.createTitledBorder("Form Pendaftaran"));
@@ -180,6 +270,8 @@ public class FormPendaftaran extends JFrame {
         return data;
     }
 
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
     private void muatCombo() {
         cmbPeserta.removeAllItems();
         cmbKelas.removeAllItems();
@@ -251,6 +343,7 @@ public class FormPendaftaran extends JFrame {
         }
     }
 
+<<<<<<< HEAD
     private void cari() {
         String kata = txtCari.getText().trim();
         if (kata.isEmpty()) {
@@ -261,6 +354,8 @@ public class FormPendaftaran extends JFrame {
         }
     }
 
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
     private void isiFormDariTabel() {
         int viewRow = tabel.getSelectedRow();
         if (viewRow < 0) {
@@ -297,7 +392,11 @@ public class FormPendaftaran extends JFrame {
         tabel.clearSelection();
     }
 
+<<<<<<< HEAD
     private Object[] bacaFormValid() {
+=======
+    private void simpan() {
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
         Item peserta = (Item) cmbPeserta.getSelectedItem();
         Item kelas = (Item) cmbKelas.getSelectedItem();
         Object statusPilihan = cmbStatus.getSelectedItem();
@@ -306,12 +405,20 @@ public class FormPendaftaran extends JFrame {
 
         if (peserta == null || kelas == null) {
             peringatan("Data peserta dan kelas harus tersedia dulu.");
+<<<<<<< HEAD
             return null;
+=======
+            return;
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
         }
 
         if (status.isEmpty()) {
             peringatan("Status tidak boleh kosong.");
+<<<<<<< HEAD
             return null;
+=======
+            return;
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
         }
 
         LocalDate tanggal;
@@ -321,6 +428,7 @@ public class FormPendaftaran extends JFrame {
             peringatan("Tanggal harus berformat yyyy-MM-dd, "
                     + "contoh: 2026-11-25.");
             txtTanggal.requestFocus();
+<<<<<<< HEAD
             return null;
         }
         return new Object[]{peserta.id, kelas.id, tanggal, status};
@@ -335,10 +443,22 @@ public class FormPendaftaran extends JFrame {
         String sql = "INSERT INTO pendaftaran "
                 + "(id_peserta, id_kelas, tanggal_daftar, status) "
                 + "VALUES (?, ?, ?, ?)";
+=======
+            return;
+        }
+
+        String sql = (idTerpilih == null)
+                ? "INSERT INTO pendaftaran "
+                + "(id_peserta, id_kelas, tanggal_daftar, status) "
+                + "VALUES (?, ?, ?, ?)"
+                : "UPDATE pendaftaran SET id_peserta = ?, id_kelas = ?, "
+                + "tanggal_daftar = ?, status = ? WHERE id_pendaftaran = ?";
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 
         try (Connection conn = Database.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
+<<<<<<< HEAD
             ps.setInt(1, (Integer) data[0]);
             ps.setInt(2, (Integer) data[1]);
             ps.setDate(3, Date.valueOf((LocalDate) data[2]));
@@ -346,6 +466,17 @@ public class FormPendaftaran extends JFrame {
             ps.executeUpdate();
 
             info("Data pendaftaran berhasil disimpan.");
+=======
+            ps.setInt(1, peserta.id);
+            ps.setInt(2, kelas.id);
+            ps.setDate(3, Date.valueOf(tanggal));
+            ps.setString(4, status);
+            if (idTerpilih != null) {
+                ps.setInt(5, idTerpilih);
+            }
+            ps.executeUpdate();
+
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
             bersihkan();
             muatData();
 
@@ -354,6 +485,7 @@ public class FormPendaftaran extends JFrame {
         }
     }
 
+<<<<<<< HEAD
     private void ubah() {
         if (idTerpilih == null) {
             info("Pilih data di tabel terlebih dahulu.");
@@ -389,6 +521,13 @@ public class FormPendaftaran extends JFrame {
     private void hapus() {
         if (idTerpilih == null) {
             info("Pilih data di tabel terlebih dahulu.");
+=======
+    private void hapus() {
+        if (idTerpilih == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Pilih data di tabel terlebih dahulu.",
+                    "Informasi", JOptionPane.INFORMATION_MESSAGE);
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
             return;
         }
 
@@ -408,13 +547,20 @@ public class FormPendaftaran extends JFrame {
             ps.setInt(1, idTerpilih);
             ps.executeUpdate();
 
+<<<<<<< HEAD
             info("Data pendaftaran berhasil dihapus.");
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
             bersihkan();
             muatData();
 
         } catch (SQLIntegrityConstraintViolationException e) {
             JOptionPane.showMessageDialog(this,
+<<<<<<< HEAD
                     "Pendaftaran ini sudah punya data pembayaran/kehadiran, "
+=======
+                    "Pendaftaran ini sudah punya data pembayaran, "
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
                     + "jadi tidak bisa dihapus.",
                     "Tidak bisa dihapus", JOptionPane.WARNING_MESSAGE);
         } catch (SQLException e) {
@@ -422,11 +568,14 @@ public class FormPendaftaran extends JFrame {
         }
     }
 
+<<<<<<< HEAD
     private void info(String pesan) {
         JOptionPane.showMessageDialog(this, pesan,
                 "Informasi", JOptionPane.INFORMATION_MESSAGE);
     }
 
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
     private void peringatan(String pesan) {
         JOptionPane.showMessageDialog(this, pesan,
                 "Validasi", JOptionPane.WARNING_MESSAGE);
@@ -438,4 +587,8 @@ public class FormPendaftaran extends JFrame {
                 pesan + ":\n" + e.getMessage(),
                 "Kesalahan Database", JOptionPane.ERROR_MESSAGE);
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d

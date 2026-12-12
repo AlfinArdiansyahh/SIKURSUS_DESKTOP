@@ -3,8 +3,12 @@ package view;
 import config.Database;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+<<<<<<< HEAD
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+=======
+import java.awt.Font;
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -14,7 +18,10 @@ import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Statement;
 import java.text.NumberFormat;
 import java.util.Locale;
+<<<<<<< HEAD
 import java.util.regex.Pattern;
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -25,6 +32,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+<<<<<<< HEAD
 import javax.swing.RowFilter;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
@@ -32,6 +40,14 @@ import util.FormStyle;
 
 /**
  * Master Data Kursus: tampil, cari, tambah, ubah, hapus.
+=======
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableModel;
+
+/**
+ * Master Data Kursus: tampil, tambah, ubah, hapus.
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
  * Tabel: kursus(id_kursus, kode_kursus, nama_kursus, level, biaya).
  */
 public class FormKursus extends JFrame {
@@ -45,6 +61,7 @@ public class FormKursus extends JFrame {
     };
 
     private final JTable tabel = new JTable(model);
+<<<<<<< HEAD
     private final TableRowSorter<DefaultTableModel> sorter =
             new TableRowSorter<>(model);
 
@@ -54,10 +71,19 @@ public class FormKursus extends JFrame {
             new String[]{"Beginner", "Intermediate", "Advanced"});
     private final JTextField txtBiaya = new JTextField();
     private final JTextField txtCari = new JTextField(18);
+=======
+
+    private final JTextField txtKode = new JTextField(8);
+    private final JTextField txtNama = new JTextField(18);
+    private final JComboBox<String> cmbLevel = new JComboBox<>(
+            new String[]{"Beginner", "Intermediate", "Advanced"});
+    private final JTextField txtBiaya = new JTextField(10);
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 
     private final NumberFormat formatRupiah =
             NumberFormat.getIntegerInstance(new Locale("id", "ID"));
 
+<<<<<<< HEAD
     // null = belum ada baris dipilih
     private Integer idTerpilih = null;
 
@@ -80,15 +106,74 @@ public class FormKursus extends JFrame {
         root.add(isi, BorderLayout.CENTER);
         add(root);
 
+=======
+    // null = mode tambah, selain itu = mode ubah data yang dipilih
+    private Integer idTerpilih = null;
+
+    public FormKursus() {
+        setTitle("Master Data Kursus");
+        setSize(900, 520);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+        JLabel judul = new JLabel("MASTER DATA KURSUS");
+        judul.setFont(new Font("Arial", Font.BOLD, 22));
+        judul.setHorizontalAlignment(SwingConstants.CENTER);
+
+        cmbLevel.setEditable(true);
+
+        // ----- form input -----
+        JPanel panelInput = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 8));
+        panelInput.add(new JLabel("Kode:"));
+        panelInput.add(txtKode);
+        panelInput.add(new JLabel("Nama:"));
+        panelInput.add(txtNama);
+        panelInput.add(new JLabel("Level:"));
+        panelInput.add(cmbLevel);
+        panelInput.add(new JLabel("Biaya (Rp):"));
+        panelInput.add(txtBiaya);
+
+        JButton btnSimpan = new JButton("Simpan");
+        JButton btnBaru = new JButton("Baru");
+        JButton btnHapus = new JButton("Hapus");
+        JButton btnTutup = new JButton("Tutup");
+
+        panelInput.add(btnSimpan);
+        panelInput.add(btnBaru);
+        panelInput.add(btnHapus);
+        panelInput.add(btnTutup);
+
+        // ----- tabel -----
+        tabel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tabel.setRowHeight(24);
+        tabel.getColumnModel().getColumn(0).setMaxWidth(60);
+
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        panel.add(judul, BorderLayout.NORTH);
+        panel.add(new JScrollPane(tabel), BorderLayout.CENTER);
+        panel.add(panelInput, BorderLayout.SOUTH);
+        add(panel);
+
+        // ----- event -----
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
         tabel.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 isiFormDariTabel();
             }
         });
+<<<<<<< HEAD
+=======
+        btnSimpan.addActionListener(e -> simpan());
+        btnBaru.addActionListener(e -> bersihkan());
+        btnHapus.addActionListener(e -> hapus());
+        btnTutup.addActionListener(e -> dispose());
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 
         muatData();
     }
 
+<<<<<<< HEAD
     private JPanel buatPanelForm() {
         JPanel form = new JPanel(new GridBagLayout());
         form.setBorder(BorderFactory.createTitledBorder("Form Kursus"));
@@ -154,6 +239,8 @@ public class FormKursus extends JFrame {
         return data;
     }
 
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
     private void muatData() {
         model.setRowCount(0);
 
@@ -179,6 +266,7 @@ public class FormKursus extends JFrame {
         }
     }
 
+<<<<<<< HEAD
     private void cari() {
         String kata = txtCari.getText().trim();
         if (kata.isEmpty()) {
@@ -195,11 +283,22 @@ public class FormKursus extends JFrame {
             return;
         }
         int baris = tabel.convertRowIndexToModel(viewRow);
+=======
+    private void isiFormDariTabel() {
+        int baris = tabel.getSelectedRow();
+        if (baris < 0) {
+            return;
+        }
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
         idTerpilih = (Integer) model.getValueAt(baris, 0);
         txtKode.setText(String.valueOf(model.getValueAt(baris, 1)));
         txtNama.setText(String.valueOf(model.getValueAt(baris, 2)));
         cmbLevel.setSelectedItem(String.valueOf(model.getValueAt(baris, 3)));
 
+<<<<<<< HEAD
+=======
+        // "500.000" -> "500000" (aman untuk format angka apa pun)
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
         String biaya = String.valueOf(model.getValueAt(baris, 4))
                 .replaceAll("[^0-9]", "");
         txtBiaya.setText(biaya);
@@ -215,7 +314,11 @@ public class FormKursus extends JFrame {
         txtKode.requestFocus();
     }
 
+<<<<<<< HEAD
     private Object[] bacaFormValid() {
+=======
+    private void simpan() {
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
         String kode = txtKode.getText().trim();
         String nama = txtNama.getText().trim();
         Object levelPilihan = cmbLevel.getSelectedItem();
@@ -226,7 +329,11 @@ public class FormKursus extends JFrame {
 
         if (kode.isEmpty() || nama.isEmpty() || level.isEmpty()) {
             peringatan("Kode, nama, dan level wajib diisi.");
+<<<<<<< HEAD
             return null;
+=======
+            return;
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
         }
 
         BigDecimal biaya;
@@ -235,12 +342,17 @@ public class FormKursus extends JFrame {
         } catch (NumberFormatException e) {
             peringatan("Biaya harus berupa angka, contoh: 500000.");
             txtBiaya.requestFocus();
+<<<<<<< HEAD
             return null;
+=======
+            return;
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
         }
 
         if (biaya.signum() < 0) {
             peringatan("Biaya tidak boleh negatif.");
             txtBiaya.requestFocus();
+<<<<<<< HEAD
             return null;
         }
         return new Object[]{kode, nama, level, biaya};
@@ -254,10 +366,21 @@ public class FormKursus extends JFrame {
 
         String sql = "INSERT INTO kursus (kode_kursus, nama_kursus, level, biaya) "
                 + "VALUES (?, ?, ?, ?)";
+=======
+            return;
+        }
+
+        String sql = (idTerpilih == null)
+                ? "INSERT INTO kursus "
+                + "(kode_kursus, nama_kursus, level, biaya) VALUES (?, ?, ?, ?)"
+                : "UPDATE kursus SET kode_kursus = ?, nama_kursus = ?, "
+                + "level = ?, biaya = ? WHERE id_kursus = ?";
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
 
         try (Connection conn = Database.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
+<<<<<<< HEAD
             ps.setString(1, (String) data[0]);
             ps.setString(2, (String) data[1]);
             ps.setString(3, (String) data[2]);
@@ -265,6 +388,17 @@ public class FormKursus extends JFrame {
             ps.executeUpdate();
 
             info("Data kursus berhasil disimpan.");
+=======
+            ps.setString(1, kode);
+            ps.setString(2, nama);
+            ps.setString(3, level);
+            ps.setBigDecimal(4, biaya);
+            if (idTerpilih != null) {
+                ps.setInt(5, idTerpilih);
+            }
+            ps.executeUpdate();
+
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
             bersihkan();
             muatData();
 
@@ -273,6 +407,7 @@ public class FormKursus extends JFrame {
         }
     }
 
+<<<<<<< HEAD
     private void ubah() {
         if (idTerpilih == null) {
             info("Pilih data di tabel terlebih dahulu.");
@@ -308,6 +443,13 @@ public class FormKursus extends JFrame {
     private void hapus() {
         if (idTerpilih == null) {
             info("Pilih data di tabel terlebih dahulu.");
+=======
+    private void hapus() {
+        if (idTerpilih == null) {
+            JOptionPane.showMessageDialog(this,
+                    "Pilih data di tabel terlebih dahulu.",
+                    "Informasi", JOptionPane.INFORMATION_MESSAGE);
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
             return;
         }
 
@@ -327,7 +469,10 @@ public class FormKursus extends JFrame {
             ps.setInt(1, idTerpilih);
             ps.executeUpdate();
 
+<<<<<<< HEAD
             info("Data kursus berhasil dihapus.");
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
             bersihkan();
             muatData();
 
@@ -341,11 +486,14 @@ public class FormKursus extends JFrame {
         }
     }
 
+<<<<<<< HEAD
     private void info(String pesan) {
         JOptionPane.showMessageDialog(this, pesan,
                 "Informasi", JOptionPane.INFORMATION_MESSAGE);
     }
 
+=======
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
     private void peringatan(String pesan) {
         JOptionPane.showMessageDialog(this, pesan,
                 "Validasi", JOptionPane.WARNING_MESSAGE);
@@ -357,4 +505,8 @@ public class FormKursus extends JFrame {
                 pesan + ":\n" + e.getMessage(),
                 "Kesalahan Database", JOptionPane.ERROR_MESSAGE);
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 02b706e7c8743a4eced39091c2650578741f6c6d
