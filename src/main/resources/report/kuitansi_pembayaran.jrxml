@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="kuitansi_pembayaran" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="30" bottomMargin="30">
+	<parameter name="P_ID_PEMBAYARAN" class="java.lang.Integer" isForPrompting="false"/>
+	<queryString>
+		<![CDATA[SELECT
+  b.id_pembayaran,
+  DATE_FORMAT(b.tanggal_bayar, '%Y-%m-%d') AS tgl,
+  ps.nim,
+  ps.nama AS nama_peserta,
+  kls.nama_kelas,
+  k.nama_kursus,
+  b.nominal,
+  b.metode,
+  b.status
+FROM pembayaran b
+JOIN pendaftaran p ON p.id_pendaftaran = b.id_pendaftaran
+JOIN peserta ps    ON ps.id_peserta    = p.id_peserta
+JOIN kelas kls     ON kls.id_kelas     = p.id_kelas
+JOIN kursus k      ON k.id_kursus      = kls.id_kursus
+WHERE b.id_pembayaran = $P{P_ID_PEMBAYARAN}]]>
+	</queryString>
+	<field name="id_pembayaran" class="java.lang.Integer"/>
+	<field name="tgl" class="java.lang.String"/>
+	<field name="nim" class="java.lang.String"/>
+	<field name="nama_peserta" class="java.lang.String"/>
+	<field name="nama_kelas" class="java.lang.String"/>
+	<field name="nama_kursus" class="java.lang.String"/>
+	<field name="nominal" class="java.lang.Object"/>
+	<field name="metode" class="java.lang.String"/>
+	<field name="status" class="java.lang.String"/>
+	<title>
+		<band height="80">
+			<staticText>
+				<reportElement x="20" y="5" width="515" height="30"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="18" isBold="true"/></textElement>
+				<text><![CDATA[KUITANSI PEMBAYARAN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="20" y="35" width="515" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="11"/></textElement>
+				<text><![CDATA[SIKURSUS Desktop - Pemrograman Berorientasi Objek]]></text>
+			</staticText>
+			<line>
+				<reportElement x="20" y="65" width="515" height="1"/>
+			</line>
+		</band>
+	</title>
+	<detail>
+		<band height="314">
+			<staticText>
+				<reportElement x="40" y="20" width="120" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[No. Transaksi]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="20" width="15" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="175" y="20" width="340" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<textFieldExpression><![CDATA[$F{id_pembayaran} == null ? "-" : String.valueOf($F{id_pembayaran})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="40" y="46" width="120" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[Nama]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="46" width="15" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="175" y="46" width="340" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<textFieldExpression><![CDATA[$F{nama_peserta} == null ? "-" : $F{nama_peserta}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="40" y="72" width="120" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[NIM]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="72" width="15" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="175" y="72" width="340" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<textFieldExpression><![CDATA[$F{nim} == null ? "-" : $F{nim}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="40" y="98" width="120" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[Kursus]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="98" width="15" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="175" y="98" width="340" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<textFieldExpression><![CDATA[$F{nama_kursus} == null ? "-" : $F{nama_kursus}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="40" y="124" width="120" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[Kelas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="124" width="15" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="175" y="124" width="340" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<textFieldExpression><![CDATA[$F{nama_kelas} == null ? "-" : $F{nama_kelas}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="40" y="150" width="120" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[Tanggal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="150" width="15" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="175" y="150" width="340" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<textFieldExpression><![CDATA[$F{tgl} == null ? "-" : new java.text.SimpleDateFormat("dd MMMM yyyy", new java.util.Locale("id","ID")).format(new java.text.SimpleDateFormat("yyyy-MM-dd").parse($F{tgl}))]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="40" y="176" width="120" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[Metode]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="176" width="15" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="175" y="176" width="340" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12"/></textElement>
+				<textFieldExpression><![CDATA[$F{metode} == null ? "-" : $F{metode}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="40" y="202" width="120" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12" isBold="true"/></textElement>
+				<text><![CDATA[Total Bayar]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="202" width="15" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12" isBold="true"/></textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="175" y="202" width="340" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA["Rp" + java.text.NumberFormat.getIntegerInstance(new java.util.Locale("id","ID")).format($F{nominal} == null ? 0L : ((java.lang.Number)$F{nominal}).longValue())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="40" y="228" width="120" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12" isBold="true"/></textElement>
+				<text><![CDATA[Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="228" width="15" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12" isBold="true"/></textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight">
+				<reportElement x="175" y="228" width="340" height="22"/>
+				<textElement verticalAlignment="Middle"><font size="12" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$F{status} == null ? "-" : $F{status}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="20" y="264" width="515" height="1"/>
+			</line>
+			<textField>
+				<reportElement x="20" y="272" width="515" height="18"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression><![CDATA["Dicetak: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
